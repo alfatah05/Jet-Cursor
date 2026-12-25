@@ -18,28 +18,32 @@ function drawFlame(){const C=THEMES[theme],fx=Math.sin(s.a),fy=-Math.cos(s.a),nx
   g.globalAlpha=(1-p.t/p.life)*.3;g.fillStyle=C[1];shape(2);g.globalAlpha=1-p.t/p.life;g.fillStyle=C[p.c];shape(1)}
  g.restore()}
 function drawHomeDots(now){
-  const spacing=28, speed=0.018, t=now*speed;
-  g.fillStyle='#222';
+  const spacing=32, speed=0.012, t=now*speed;
+  g.fillStyle='#1a1a1a';
   for(let x=-spacing;x<W+spacing;x+=spacing){
     for(let y=-spacing;y<H+spacing;y+=spacing){
-      const ox=((x+t*12)%spacing+spacing)%spacing;
-      const oy=((y+t*8)%spacing+spacing)%spacing;
-      g.globalAlpha=0.35;
+      const ox=((x+t*14)%spacing+spacing)%spacing;
+      const oy=((y+t*10)%spacing+spacing)%spacing;
+      g.globalAlpha=0.28;
       g.beginPath();
-      g.arc(ox + Math.floor(x/spacing)*spacing, oy + Math.floor(y/spacing)*spacing, 1.1, 0, 7);
+      g.arc(ox + Math.floor(x/spacing)*spacing, oy + Math.floor(y/spacing)*spacing, 1.2, 0, 7);
       g.fill();
     }
   }
   g.globalAlpha=1;
 }
-const REF=60; // isi 120 kalau mau kamera persis seperti di layar 120Hz
+const REF=60;
 function draw(fr){
+if(home){
+  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  drawHomeDots(performance.now());
+  return;
+}
 const ease=a=>1-Math.pow(1-a,fr);
 const v=Math.hypot(s.vx,s.vy);
 zoom+=(Math.min(W,H*1.8)/480/(1+v/500)-zoom)*ease(.05);
 const look=overview?0:.25,rate=ease(overview?.12:.05);cx+=(s.vx*look-cx)*rate;cy+=(s.vy*look-cy)*rate;
 g.fillStyle='#000';g.fillRect(0,0,W,H);
-if(home) drawHomeDots(performance.now());
 g.save();
 const k=shake/.15*6;g.translate(W/2+(Math.random()-.5)*k*2,H/2+(Math.random()-.5)*k*2);const jet=held('A')||keys.KeyW||keys.ArrowUp||keys.Space;
 if(jet&&!gest.size&&(overview||view.z!==1||view.x||view.y)){overview=false;anim=null;if(!ret)ret=.02}

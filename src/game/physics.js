@@ -7,9 +7,10 @@ function repulsion(fx,fy){const len=T.jet*(blast>0?1.5:1);let best=0,out=null;co
   if(f>best){best=f;out={x:hx,y:hy,n,dep:f}}}
  return out}
 function step(dt){
-if(home){bot(dt);s.a+=botTurn*T.turn*dt}else s.a+=dt*T.turn*(((keys.KeyD||keys.ArrowRight||held('R'))?1:0)-((keys.KeyA||keys.ArrowLeft||held('L'))?1:0));
+if(home) return;
+s.a+=dt*T.turn*(((keys.KeyD||keys.ArrowRight||held('R'))?1:0)-((keys.KeyA||keys.ArrowLeft||held('L'))?1:0));
 if(joy&&Math.hypot(joy.dx,joy.dy)>10){let d=Math.atan2(joy.dx,-joy.dy)-s.a;d=Math.atan2(Math.sin(d),Math.cos(d));const m=T.turn*dt;s.a+=Math.max(-m,Math.min(m,d))}
-const on=home?botJet:held('A')||keys.KeyW||keys.ArrowUp||keys.Space;power=on?1:0;
+const on=held('A')||keys.KeyW||keys.ArrowUp||keys.Space;power=on?1:0;
 const fx=Math.sin(s.a),fy=-Math.cos(s.a),mass=1.2;
 cd-=dt;blast-=dt;if(on&&offT>.25)blast=.15;hit=on?repulsion(fx,fy):null;
 let ax=-s.vx*T.drag,ay=-s.vy*T.drag;
