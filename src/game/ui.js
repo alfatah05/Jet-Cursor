@@ -8,13 +8,9 @@ labels();
 $('mute').onclick=()=>{muted=!muted;audio();if(master)master.gain.value=muted?0:.6;labels()};
 $('shape').onchange=()=>{ship=$('shape').value;try{localStorage.setItem('ship',ship)}catch(e){}};
 const clean=()=>{reset();fastT=sonic=0;wake=[];flame=[];sparks=[];smoke=[];rings=[];view.z=1;view.x=view.y=0;overview=false;anim=null;ret=0;touch.clear();gest.clear();joy=null;wp=1;stuck=0};
-function showSettings(){$('settings').hidden=false;$('cust').hidden=true}
-function showCustom(){$('settings').hidden=true;$('cust').hidden=false}
-function closeMenus(){$('settings').hidden=true;$('cust').hidden=true}
-$('tune').onclick=()=>{$('settings').hidden=!$('settings').hidden;$('cust').hidden=true};
-$('custom-btn').onclick=()=>{$('cust').hidden=!$('cust').hidden;$('settings').hidden=true};
+function closeMenus(){$('settings').hidden=true}
+$('tune').onclick=()=>{$('settings').hidden=!$('settings').hidden};
 $('back-settings').onclick=closeMenus;
-$('back').onclick=closeMenus;
 $('skin').onchange=()=>{theme=$('skin').value;try{localStorage.setItem('skin',theme)}catch(e){}};
 $('ctl').onclick=()=>{joyMode=!joyMode;joy=null;touch.clear();labels();try{localStorage.setItem('joy',joyMode?'1':'0')}catch(e){}};
 $('reset').onclick=()=>{reset();fastT=sonic=0;wake=[];view.z=1;view.x=view.y=0;overview=false;anim=null;ret=0;closeMenus()};
@@ -25,5 +21,4 @@ home=false;
 clean();
 $('bar').hidden=false;
 $('settings').hidden=true;
-$('cust').hidden=true;
 $('load').hidden=true;

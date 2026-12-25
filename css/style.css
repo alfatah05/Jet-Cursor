@@ -5,9 +5,9 @@ button:hover,select:hover{background:#2a2a2a;border-color:#666}
 button.primary{background:#fff;color:#000;font-weight:700;border-color:#fff;font-size:18px;padding:14px 36px}
 button.primary:hover{background:#f0f0f0}
 button.secondary{background:#222;border-color:#555}
-select{min-width:140px;padding:10px 14px;background:#111}
+select.bar-select{min-width:100px;padding:8px 10px;background:#111;font-size:14px;height:40px}
 .ic{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:#000;border:1px solid #fff;min-width:40px}
-#bar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));display:flex;gap:8px;z-index:20}
+#bar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));display:flex;gap:8px;z-index:20;align-items:center}
 #bar[hidden]{display:none!important}
 .scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;z-index:10;pointer-events:none}
 .scr[hidden]{display:none!important}
@@ -17,6 +17,5 @@ select{min-width:140px;padding:10px 14px;background:#111}
 .subtitle{margin:0 0 24px;opacity:.55;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .setting-row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:24px;padding:10px 0;border-bottom:1px solid #222;font-size:16px}
 .setting-row span{opacity:.9}
-#pv{background:#050505;border:1px solid #333;border-radius:8px;margin:12px 0}
 #load{background:#000;pointer-events:auto}#track{width:280px;height:8px;border:1px solid #fff;border-radius:4px}#fill{height:100%;width:0;background:#fff}
 #rot{z-index:30;background:#000;pointer-events:auto}
