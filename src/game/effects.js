@@ -12,13 +12,12 @@ function magic(dt,fx,fy){const nx=s.x-fx*9,ny=s.y-fy*9;
  const slow=Math.exp(-3*dt);for(const p of smoke){p.t+=dt;p.vx*=slow;p.vy*=slow;p.x+=p.vx*dt;p.y+=p.vy*dt}smoke=smoke.filter(p=>p.t<1)}
 let fastT=0,sonic=0,screech,screechG,screechF;
 let wake=[];
-function sonicDraw(){if(sonic<=0)return;const C=THEMES[theme],c=Math.cos(s.a),q=Math.sin(s.a),spd=Math.hypot(s.vx,s.vy),reach=Math.min(520,240+spd*.55),time=performance.now()/1000;
- const world=(x,y)=>[s.x+x*c-y*q,s.y+x*q+y*c],apex=-36;
- const arm=(k,scale,aft,bow)=>{const pts=[],n=40;for(let i=0;i<=n;i++){const t=i/n,side=reach*scale*(t*.22+t*t*.78),y=apex+reach*aft*t+Math.sin(t*Math.PI)*bow;pts.push(world(side*k,y))}return pts};
- const stroke=(pts,w,al,col)=>{g.beginPath();for(let i=0;i<pts.length;i++)i?g.lineTo(pts[i][0],pts[i][1]):g.moveTo(pts[i][0],pts[i][1]);g.strokeStyle=col;g.globalAlpha=al;g.lineWidth=w;g.stroke()};
- g.save();g.globalCompositeOperation='lighter';g.lineCap='round';g.lineJoin='round';
- const L=arm(-1,1,.14,reach*.045),R=arm(1,1,.14,reach*.045);
- g.beginPath();g.moveTo(...world(0,apex));for(const p of R)g.lineTo(p[0],p[1]);for(let i=L.length-1;i>=0;i--)g.lineTo(L[i][0],L[i][1]);g.closePath();g.fillStyle=C[1];g.globalAlpha=sonic*.08;g.fill();
- for(const k of[-1,1]){const pts=arm(k,1,.14,reach*.05+Math.sin(time*5+k)*4);stroke(pts,22,sonic*.14,C[1]);stroke(pts,7,sonic*.4,C[1]);stroke(pts,2,sonic*.95,C[2]);
-  const inner=arm(k,.66,.08,reach*.025);stroke(inner,10,sonic*.1,C[1]);stroke(inner,1.4,sonic*.55,C[2])}
- const[gx,gy]=world(0,apex),rad=28,gr=g.createRadialGradient(gx,gy,0,gx,gy,rad);gr.addColorStop(0,C[2]);gr.addColorStop(.4,C[1]);gr.addColorStop(1,'transparent');g.globalAlpha=sonic*.55;g.fillStyle=gr;g.beginPath();g.arc(gx,gy,rad,0,7);g.fill();g.restore()}
+function sonicDraw(){if(sonic<=0)return;const C=THEMES[theme],c=Math.cos(s.a),q=Math.sin(s.a),span=Math.min(460,200+Math.hypot(s.vx,s.vy)*.4),time=performance.now()/1000,sX=span/24;
+ const world=(x,y)=>[s.x+x*c-y*q,s.y+x*q+y*c];
+ g.save();g.globalCompositeOperation='lighter';g.lineCap='butt';
+ for(const k of[-1,1]){const pts=[];
+  for(let i=0;i<=14;i++){const t=i/14,m=1-t,x=(3*m*m*t*6+3*m*t*t*15+t*t*t*24)*sX,y=-(m*m*m*24+3*m*m*t*24+3*m*t*t*20)+t*t*t*2;pts.push([...world(x*k,y),0])}
+  for(let i=wake.length-1;i>=0;i--){const u=wake[i].t/.4,w=span*(1+u*.55)*k,flap=Math.sin(u*9-time*18+k)*u*u*5,r=world(w,2+u*span*.12);pts.push([r[0]+c*flap,r[1]+q*flap,u])}
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],al=sonic*Math.max(0,1-b[2])**1.6;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+   g.strokeStyle=C[1];g.globalAlpha=al*.14;g.lineWidth=6;g.stroke();g.strokeStyle=C[2];g.globalAlpha=al*.4;g.lineWidth=1.2;g.stroke()}}
+ const[gx,gy]=world(0,-23),gr=g.createRadialGradient(gx,gy,0,gx,gy,13);gr.addColorStop(0,C[2]);gr.addColorStop(.4,C[1]);gr.addColorStop(1,'transparent');g.globalAlpha=sonic*.35;g.fillStyle=gr;g.beginPath();g.arc(gx,gy,13,0,7);g.fill();g.restore()}
