@@ -1,0 +1,17 @@
+[
+ {
+  "id": "magic",
+  "name": "Magic",
+  "price": 0
+ },
+ {
+  "id": "biru",
+  "name": "Biru",
+  "price": 200
+ },
+ {
+  "id": "api",
+  "name": "Api",
+  "price": 500
+ }
+]

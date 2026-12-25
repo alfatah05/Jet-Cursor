@@ -1,0 +1,26 @@
+[
+ {
+  "id": "speed-1",
+  "name": "Ngebut pertama",
+  "goal": {
+   "stat": "topSpeed",
+   "min": 400
+  },
+  "reward": {
+   "exp": 100,
+   "credits": 50
+  }
+ },
+ {
+  "id": "clean-1",
+  "name": "Tanpa tabrakan",
+  "goal": {
+   "stat": "crashes",
+   "max": 0
+  },
+  "reward": {
+   "exp": 150,
+   "credits": 100
+  }
+ }
+]
