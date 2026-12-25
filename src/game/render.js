@@ -18,15 +18,17 @@ function drawFlame(){const C=THEMES[theme],fx=Math.sin(s.a),fy=-Math.cos(s.a),nx
   g.globalAlpha=(1-p.t/p.life)*.3;g.fillStyle=C[1];shape(2);g.globalAlpha=1-p.t/p.life;g.fillStyle=C[p.c];shape(1)}
  g.restore()}
 function drawHomeDots(now){
-  const spacing=32, speed=0.012, t=now*speed;
-  g.fillStyle='#1a1a1a';
-  for(let x=-spacing;x<W+spacing;x+=spacing){
-    for(let y=-spacing;y<H+spacing;y+=spacing){
-      const ox=((x+t*14)%spacing+spacing)%spacing;
-      const oy=((y+t*10)%spacing+spacing)%spacing;
-      g.globalAlpha=0.28;
+  if(!W||!H) return;
+  const spacing=36;
+  const t=now*0.015;
+  g.fillStyle='#222';
+  g.globalAlpha=0.45;
+  for(let gx=0;gx<W+spacing;gx+=spacing){
+    for(let gy=0;gy<H+spacing;gy+=spacing){
+      const x=((gx + t*18) % spacing + spacing) % spacing + Math.floor(gx/spacing)*spacing - spacing;
+      const y=((gy + t*12) % spacing + spacing) % spacing + Math.floor(gy/spacing)*spacing - spacing;
       g.beginPath();
-      g.arc(ox + Math.floor(x/spacing)*spacing, oy + Math.floor(y/spacing)*spacing, 1.2, 0, 7);
+      g.arc(x, y, 1.4, 0, Math.PI*2);
       g.fill();
     }
   }
@@ -35,7 +37,8 @@ function drawHomeDots(now){
 const REF=60;
 function draw(fr){
 if(home){
-  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  g.fillStyle='#000';
+  g.fillRect(0,0,W||innerWidth,H||innerHeight);
   drawHomeDots(performance.now());
   return;
 }
