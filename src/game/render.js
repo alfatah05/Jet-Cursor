@@ -53,5 +53,4 @@ for(const[k,x,y,r]of pads()){const on=k==='J'?!!joy:held(k);g.globalAlpha=on?1:.
  else{g.font='18px system-ui';g.fillText(k==='L'?'\u25c0':k==='R'?'\u25b6':'Jet',x,y+6)}}
 g.globalAlpha=.6;g.font='14px system-ui';
 g.textAlign='left';g.fillText(Math.round(v*.36)+' km/j',14,24);g.globalAlpha=1;
-if(!$('cust').hidden)preview();
 if(ac){master.gain.value=muted?0:.6;const t=ac.currentTime;screechG.gain.setTargetAtTime(sonic*.16,t,.08);screech.frequency.setTargetAtTime(1500+v*1.6+Math.sin(t*38)*45,t,.02);thG.gain.setTargetAtTime(power*.25,t,.03);thF.frequency.setTargetAtTime(600+v*3,t,.05);hum.frequency.setTargetAtTime(55+v*.25,t,.05);humG.gain.setTargetAtTime(power*.2,t,.03);scG.gain.setTargetAtTime(scrape*.12,t,.03)}}
