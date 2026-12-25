@@ -8,16 +8,10 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="bar" hidden><button id="home" class="ic" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></button><button id="reset" class="ic" aria-label="Ulang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5 15a8 8 0 1 0 1-8l-2 3"/></svg></button><button id="tune" class="ic" aria-label="Setelan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div>
-
-<div id="menu" class="scr">
-  <div class="menu-card">
-    <h1>Balap Garis Nol-G</h1>
-    <p class="subtitle">Zero-G Line Racing</p>
-    <button id="play" class="primary">Play</button>
-    <button id="sett">Settings</button>
-    <button id="custom">Customize</button>
-  </div>
+<div id="bar">
+  <button id="reset" class="ic" aria-label="Reset"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5 15a8 8 0 1 0 1-8l-2 3"/></svg></button>
+  <button id="tune" class="ic" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+  <button id="custom-btn" class="ic" aria-label="Customize"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></button>
 </div>
 
 <div id="settings" class="scr" hidden>
@@ -26,7 +20,7 @@
     <div class="setting-row"><span>Sound</span><button id="mute"></button></div>
     <div class="setting-row"><span>Controls</span><button id="ctl"></button></div>
     <div class="setting-row"><span>Fullscreen</span><button id="full">Toggle</button></div>
-    <button id="back-settings" class="secondary">Back</button>
+    <button id="back-settings" class="secondary">Close</button>
   </div>
 </div>
 
@@ -36,7 +30,7 @@
     <canvas id="pv" width="240" height="240"></canvas>
     <div class="setting-row"><span>Ship</span><button id="shape"></button></div>
     <div class="setting-row"><span>Theme</span><button id="skin"></button></div>
-    <button id="back" class="secondary">Back</button>
+    <button id="back" class="secondary">Close</button>
   </div>
 </div>
 
