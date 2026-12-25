@@ -28,8 +28,19 @@
   <div class="menu-card">
     <h2>Customize</h2>
     <canvas id="pv" width="240" height="240"></canvas>
-    <div class="setting-row"><span>Ship</span><button id="shape"></button></div>
-    <div class="setting-row"><span>Theme</span><button id="skin"></button></div>
+    <div class="setting-row"><span>Ship</span>
+      <select id="shape">
+        <option value="panah">Arrow</option>
+        <option value="diamond">Diamond</option>
+      </select>
+    </div>
+    <div class="setting-row"><span>Theme</span>
+      <select id="skin">
+        <option value="Magic">Magic</option>
+        <option value="Biru">Biru</option>
+        <option value="Api">Api</option>
+      </select>
+    </div>
     <button id="back" class="secondary">Close</button>
   </div>
 </div>
