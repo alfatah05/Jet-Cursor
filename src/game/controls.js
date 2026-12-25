@@ -5,7 +5,7 @@ function pan(e){const p=mid([...gest.values()]);gest.set(e.pointerId,[e.clientX,
  ret=0;const now=performance.now(),ms=Math.max(8,now-fling.t);fling.t=now;fling.x=fling.x*.6+(q[0]-p[0])/ms*.4;fling.y=fling.y*.6+(q[1]-p[1])/ms*.4;
  zoomAt(p[0],p[1],q[0],q[1],f)}
 addEventListener('wheel',e=>{if(e.target.id!=='c')return;e.preventDefault();if(anim)return;if(!overview&&e.deltaY>0){fullView();return}ret=0;zoomAt(e.clientX,e.clientY,e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
-cv.onpointerdown=e=>{audio();$('panel').hidden=true;cv.setPointerCapture(e.pointerId);const z=zone(e.clientX,e.clientY);
+cv.onpointerdown=e=>{audio();cv.setPointerCapture(e.pointerId);const z=zone(e.clientX,e.clientY);
  if(z==='J'){if(!joy){const p=pads()[0];joy={id:e.pointerId,x:p[1],y:p[2],dx:e.clientX-p[1],dy:e.clientY-p[2]}}}
  else if(z)touch.set(e.pointerId,z);
  else{fling.x=fling.y=0;gest.set(e.pointerId,[e.clientX,e.clientY]);if(gest.size===2)pinch0=mid([...gest.values()])[2]}};
